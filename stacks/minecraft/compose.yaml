@@ -13,8 +13,7 @@ services:
           memory: ${MINECRAFT_MEM_LIMIT:-6G}
     ports:
       - "${MINECRAFT_PORT:-25565}:25565/tcp"
-      # Uncomment when adding GeyserMC for Bedrock (iPhone) cross-play:
-      # - "${BEDROCK_PORT:-19132}:19132/udp"
+      - "${BEDROCK_PORT:-19132}:19132/udp"
     environment:
       - UID=${PUID:-1000}
       - GID=${PGID:-1000}
@@ -39,7 +38,8 @@ services:
       # Leave unset so itzg/minecraft-server auto-generates a random RCON password via openssl rand -hex 12
       # - RCON_PASSWORD=${RCON_PASSWORD}
       - STOP_SERVER_ANNOUNCE_DELAY=${STOP_SERVER_ANNOUNCE_DELAY:-5}
-      # Plugins will be added here later (e.g. Geyser, ViaVersion, AuthMe, SkinsRestorer)
+      - MODRINTH_PROJECTS=${MODRINTH_PROJECTS:-viaversion,viabackwards,chunky,authmereloaded,skinsrestorer,essentialsx?:beta}
+      - PLUGINS=${PLUGINS:-https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/spigot}
     volumes:
       - ${DATA_PATH}/minecraft:/data
     healthcheck:
