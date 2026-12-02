@@ -1,0 +1,61 @@
+services:
+  minecraft:
+    image: itzg/minecraft-server:${MINECRAFT_TAG:-latest}
+    container_name: minecraft
+    restart: ${RESTART_POLICY:-unless-stopped}
+    stop_grace_period: 75s
+    tty: true
+    stdin_open: true
+    deploy:
+      resources:
+        limits:
+          cpus: "${MINECRAFT_CPU_LIMIT:-3.0}"
+          memory: ${MINECRAFT_MEM_LIMIT:-6G}
+    ports:
+      - "${MINECRAFT_PORT:-25565}:25565/tcp"
+      # Uncomment when adding GeyserMC for Bedrock (iPhone) cross-play:
+      # - "${BEDROCK_PORT:-19132}:19132/udp"
+    environment:
+      - UID=${PUID:-1000}
+      - GID=${PGID:-1000}
+      - TZ=${TZ:-UTC}
+      - EULA=${EULA:-FALSE}
+      - TYPE=PAPER
+      - VERSION=${MINECRAFT_VERSION:-LATEST}
+      - MEMORY=${MINECRAFT_MEMORY:-4G}
+      - USE_AIKAR_FLAGS=${USE_AIKAR_FLAGS:-TRUE}
+      - ONLINE_MODE=${ONLINE_MODE:-FALSE}
+      - ENFORCE_SECURE_PROFILE=${ENFORCE_SECURE_PROFILE:-FALSE}
+      - ENABLE_WHITELIST=${ENABLE_WHITELIST:-TRUE}
+      - ENFORCE_WHITELIST=${ENFORCE_WHITELIST:-TRUE}
+      - MOTD=${MOTD:-Minecraft Paper Server}
+      - DIFFICULTY=${DIFFICULTY:-normal}
+      - MODE=${GAMEMODE:-survival}
+      - MAX_PLAYERS=${MAX_PLAYERS:-5}
+      - VIEW_DISTANCE=${VIEW_DISTANCE:-10}
+      - SIMULATION_DISTANCE=${SIMULATION_DISTANCE:-8}
+      - PAUSE_WHEN_EMPTY_SECONDS=${PAUSE_WHEN_EMPTY_SECONDS:-60}
+      - ENABLE_RCON=${ENABLE_RCON:-TRUE}
+      # Leave unset so itzg/minecraft-server auto-generates a random RCON password via openssl rand -hex 12
+      # - RCON_PASSWORD=${RCON_PASSWORD}
+      - STOP_SERVER_ANNOUNCE_DELAY=${STOP_SERVER_ANNOUNCE_DELAY:-5}
+      # Plugins will be added here later (e.g. Geyser, ViaVersion, AuthMe, SkinsRestorer)
+    volumes:
+      - ${DATA_PATH}/minecraft:/data
+    healthcheck:
+      test: ["CMD", "mc-health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - proxy_net
+
+networks:
+  proxy_net:
+    external: true
