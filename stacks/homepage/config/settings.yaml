@@ -1,0 +1,47 @@
+---
+title: Homelab Dashboard
+description: Panel zarządzania usługami VPS
+startUrl: https://homepage.example.com
+theme: dark
+color: slate
+headerStyle: boxedWidgets
+cardStyle: hairline
+blockStyle: refined
+font: plexData
+language: pl
+target: _blank
+fullWidth: true
+useEqualHeights: true
+showStats: false
+hideVersion: false
+disableIndexing: true
+
+quicklaunch:
+  searchDescriptions: true
+  hideInternetSearch: false
+  showSearchSuggestions: true
+  hideVisitURL: false
+  provider: google
+
+layout:
+  Infrastruktura & Bezpieczeństwo:
+    style: row
+    columns: 4
+    icon: mdi-server-security
+  Media & Requesty:
+    style: row
+    columns: 3
+    useEqualHeights: false
+    icon: mdi-play-network
+  Stos *arr & Pobieranie:
+    style: row
+    columns: 3
+    icon: mdi-movie-search
+  Aplikacje & Narzędzia:
+    style: row
+    columns: 5
+    icon: mdi-apps
+  Infrastruktura:
+    style: row
+    columns: 5
+    icon: mdi-bookmark-multiple

@@ -1,0 +1,34 @@
+---
+- greeting:
+    text_size: xl
+    text: HOMELAB
+
+- resources:
+    label: VPS ARM64 (4 vCPU / 24 GB)
+    cpu: true
+    memory: true
+    cputemp: false
+    uptime: true
+    disk: /app/config
+    diskUnits: bytes
+    units: metric
+    refresh: 3000
+    expanded: true
+
+- openmeteo:
+    label: Pogoda
+    latitude: 52.2297 # Warsaw placeholder — replace with your coordinates
+    longitude: 21.0122 # Warsaw placeholder — replace with your coordinates
+    timezone: Europe/Warsaw
+    units: metric
+    cache: 5
+    format:
+      maximumFractionDigits: 1
+
+- datetime:
+    text_size: xl
+    locale: pl
+    format:
+      dateStyle: medium
+      timeStyle: short
+      hourCycle: h23

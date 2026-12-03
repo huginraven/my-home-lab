@@ -1,0 +1,341 @@
+---
+- Infrastruktura & Bezpieczeństwo:
+    - SWAG Reverse Proxy:
+        icon: linuxserver-io.png
+        href: https://dashboard.example.com
+        description: Nginx Reverse Proxy, SSL & Web Application Firewall
+        server: local-docker
+        container: swag
+        widget:
+          type: swagdashboard
+          url: http://swag:81
+          headers:
+            Authorization: Basic {{HOMEPAGE_VAR_SWAG_AUTH}}
+          fields: ["proxied", "auth", "outdated", "banned"]
+          highlight:
+            outdated:
+              valueOnly: true
+              numeric:
+                - level: warn
+                  when: gte
+                  value: 1
+                - level: good
+                  when: eq
+                  value: 0
+
+    - CrowdSec Security:
+        icon: crowdsec.png
+        href: https://dashboard.example.com
+        description: Silnik IPS/IDS oraz analiza logów LAPI
+        server: local-docker
+        container: crowdsec
+        siteMonitor: http://crowdsec:8080/health
+        widget:
+          type: crowdsec
+          url: http://crowdsec:8080
+          username: {{HOMEPAGE_VAR_CROWDSEC_USER}}
+          password: {{HOMEPAGE_VAR_CROWDSEC_PASS}}
+          fields: ["alerts", "bans"]
+          highlight:
+            bans:
+              valueOnly: true
+              numeric:
+                - level: warn
+                  when: gte
+                  value: 1
+            alerts:
+              valueOnly: true
+              numeric:
+                - level: warn
+                  when: gte
+                  value: 10
+
+    - Dockhand:
+        icon: dockhand.png
+        href: https://dockhand.example.com
+        description: Zarządzanie kontenerami i stosami Docker Compose
+        server: local-docker
+        container: dockhand
+        siteMonitor: http://dockhand:3000
+        widget:
+          type: dockhand
+          url: http://dockhand:3000
+          key: {{HOMEPAGE_VAR_DOCKHAND_KEY}}
+          fields: ["running", "stacks", "pending_updates", "images"]
+          highlight:
+            pending_updates:
+              valueOnly: true
+              numeric:
+                - level: warn
+                  when: gte
+                  value: 1
+                - level: good
+                  when: eq
+                  value: 0
+
+    - Homepage:
+        icon: homepage.png
+        href: https://homepage.example.com
+        description: Panel startowy i monitoring usług
+        server: local-docker
+        container: homepage
+        siteMonitor: http://localhost:3000/api/healthcheck
+        showStats: true
+
+- Media & Requesty:
+    - Jellyfin:
+        icon: jellyfin.png
+        href: https://jellyfin.example.com
+        description: Serwer multimedialny i streaming
+        server: local-docker
+        container: jellyfin
+        siteMonitor: http://jellyfin:8096/health
+        widget:
+          type: jellyfin
+          url: http://jellyfin:8096
+          key: {{HOMEPAGE_VAR_JELLYFIN_KEY}}
+          version: 2
+          enableBlocks: true
+          enableNowPlaying: true
+          enableUser: true
+          enableMediaControl: true
+          showEpisodeNumber: true
+          expandOneStreamToTwoRows: false
+          fields: ["movies", "series", "episodes"]
+
+    - Seerr:
+        icon: seerr.png
+        href: https://seerr.example.com
+        description: System zamawiania filmów i seriali
+        server: local-docker
+        container: seerr
+        siteMonitor: http://seerr:5055/api/v1/status
+        widget:
+          type: seerr
+          url: http://seerr:5055
+          key: {{HOMEPAGE_VAR_SEERR_KEY}}
+          fields: ["pending", "approved", "available", "issues"]
+          highlight:
+            pending:
+              valueOnly: true
+              numeric:
+                - level: warn
+                  when: gte
+                  value: 1
+                - level: good
+                  when: eq
+                  value: 0
+            issues:
+              valueOnly: true
+              numeric:
+                - level: danger
+                  when: gte
+                  value: 1
+                - level: good
+                  when: eq
+                  value: 0
+
+    - Kalendarz Premier:
+        icon: mdi-calendar-month
+        description: Nadchodzące premiery z Sonarr i Radarr
+        widget:
+          type: calendar
+          firstDayInWeek: monday
+          view: agenda
+          maxEvents: 8
+          showTime: true
+          timezone: Europe/Warsaw
+          integrations:
+            - type: sonarr
+              service_group: Stos *arr & Pobieranie
+              service_name: Sonarr
+              color: sky
+              params:
+                unmonitored: false
+            - type: radarr
+              service_group: Stos *arr & Pobieranie
+              service_name: Radarr
+              color: amber
+              params:
+                unmonitored: false
+
+- Stos *arr & Pobieranie:
+    - Sonarr:
+        icon: sonarr.png
+        href: https://sonarr.example.com
+        description: Automatyzacja i monitoring seriali
+        server: local-docker
+        container: sonarr
+        siteMonitor: http://sonarr:8989/ping
+        widget:
+          type: sonarr
+          url: http://sonarr:8989
+          key: {{HOMEPAGE_VAR_SONARR_KEY}}
+          enableQueue: true
+          fields: ["wanted", "queued", "series"]
+          highlight:
+            queued:
+              valueOnly: true
+              numeric:
+                - level: warn
+                  when: gte
+                  value: 1
+                - level: good
+                  when: eq
+                  value: 0
+
+    - Radarr:
+        icon: radarr.png
+        href: https://radarr.example.com
+        description: Automatyzacja i monitoring filmów
+        server: local-docker
+        container: radarr
+        siteMonitor: http://radarr:7878/ping
+        widget:
+          type: radarr
+          url: http://radarr:7878
+          key: {{HOMEPAGE_VAR_RADARR_KEY}}
+          enableQueue: true
+          fields: ["wanted", "missing", "queued", "movies"]
+          highlight:
+            queued:
+              valueOnly: true
+              numeric:
+                - level: warn
+                  when: gte
+                  value: 1
+                - level: good
+                  when: eq
+                  value: 0
+
+    - Bazarr:
+        icon: bazarr.png
+        href: https://bazarr.example.com
+        description: Automatyczne pobieranie napisów
+        server: local-docker
+        container: bazarr
+        siteMonitor: http://bazarr:6767
+        widget:
+          type: bazarr
+          url: http://bazarr:6767
+          key: {{HOMEPAGE_VAR_BAZARR_KEY}}
+          fields: ["missingEpisodes", "missingMovies"]
+          highlight:
+            missingEpisodes:
+              valueOnly: true
+              numeric:
+                - level: warn
+                  when: gte
+                  value: 1
+                - level: good
+                  when: eq
+                  value: 0
+            missingMovies:
+              valueOnly: true
+              numeric:
+                - level: warn
+                  when: gte
+                  value: 1
+                - level: good
+                  when: eq
+                  value: 0
+
+    - Prowlarr:
+        icon: prowlarr.png
+        href: https://prowlarr.example.com
+        description: Menedżer indeksatorów dla stosu *arr
+        server: local-docker
+        container: prowlarr
+        siteMonitor: http://prowlarr:9696/ping
+        widget:
+          type: prowlarr
+          url: http://prowlarr:9696
+          key: {{HOMEPAGE_VAR_PROWLARR_KEY}}
+          fields: ["numberOfGrabs", "numberOfQueries", "numberOfFailGrabs", "numberOfFailQueries"]
+          highlight:
+            numberOfFailQueries:
+              valueOnly: true
+              numeric:
+                - level: danger
+                  when: gte
+                  value: 5
+                - level: good
+                  when: eq
+                  value: 0
+
+    - Decypharr:
+        icon: sh-decypharr
+        href: https://decypharr.example.com
+        description: Klient Debrid (qBittorrent API)
+        server: local-docker
+        container: decypharr
+        siteMonitor: http://decypharr:8282/api/v2/app/version
+        showStats: true
+
+    - Recyclarr:
+        icon: recyclarr.png
+        description: Synchronizacja profili jakości TRaSH Guides dla *arr
+        server: local-docker
+        container: recyclarr
+        showStats: true
+
+- Aplikacje & Narzędzia:
+  # - Vaultwarden:
+  #      icon: bitwarden.png
+  #      href: https://vaultwarden.example.com
+  #      description: Self-hosted serwer menedżera haseł Bitwarden
+  #      server: local-docker
+  #      container: vaultwarden
+  #      siteMonitor: http://vaultwarden:80/alive
+  #      showStats: true
+
+    - Actual Budget:
+        icon: actual-budget.png
+        href: https://actual-server.example.com
+        description: Zarządzanie budżetem domowym i finansami
+        server: local-docker
+        container: actual-server
+        siteMonitor: http://actual-server:5006
+        showStats: true
+
+    - Mealie:
+        icon: mealie.png
+        href: https://mealie.example.com
+        description: Baza przepisów kulinarnych i planowanie posiłków
+        server: local-docker
+        container: mealie
+        siteMonitor: http://mealie:9000
+        widget:
+          type: mealie
+          url: http://mealie:9000
+          key: {{HOMEPAGE_VAR_MEALIE_KEY}}
+          version: 2
+          fields: ["recipes", "categories", "tags", "users"]
+
+    - Stirling PDF:
+        icon: stirling-pdf.png
+        href: https://stirling-pdf.example.com
+        description: Zestaw narzędzi do edycji i konwersji plików PDF
+        server: local-docker
+        container: stirling-pdf
+        siteMonitor: http://stirling-pdf:8080/api/v1/info/status
+        showStats: true
+
+    - Synch API:
+        icon: obsidian.png
+        href: https://synch.example.com
+        description: Synchronizacja notatek Obsidian (E2EE)
+        server: local-docker
+        container: synch
+        siteMonitor: http://synch:8787/health
+        showStats: true
+
+    - Minecraft:
+        icon: minecraft.png
+        description: Serwer Paper (Java + Bedrock) • mc.example.com
+        server: local-docker
+        container: minecraft
+        widget:
+          type: minecraft
+          url: udp://minecraft:25565
+          fields: ["status", "players", "version"]

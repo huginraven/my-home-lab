@@ -1,0 +1,17 @@
+---
+- Infrastruktura:
+    - Oracle Cloud:
+        - icon: oracle.png
+          href: https://cloud.oracle.com/
+    - Cloudflare:
+        - icon: cloudflare.png
+          href: https://dash.cloudflare.com/
+    - GitHub:
+        - icon: github-light.png
+          href: https://github.com/
+    - my-home-lab:
+        - icon: mdi-source-repository
+          href: https://github.com/huginraven/my-home-lab
+    - TorBox:
+        - icon: mdi-cloud-download
+          href: https://torbox.app/dashboard
