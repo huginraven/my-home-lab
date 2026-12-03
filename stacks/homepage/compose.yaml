@@ -1,14 +1,26 @@
 services:
   homepage:
-    image: ghcr.io/gethomepage/homepage:latest
+    image: ghcr.io/gethomepage/homepage:${HOMEPAGE_TAG:-latest}
     container_name: homepage
     init: true
-    restart: ${RESTART_POLICY}
+    restart: ${RESTART_POLICY:-unless-stopped}
+    stop_grace_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: ${HOMEPAGE_MEM_LIMIT:-512M}
+    security_opt:
+      - no-new-privileges:true
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
-      - TZ=${TZ}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ:-UTC}
       - HOMEPAGE_ALLOWED_HOSTS=${HOMEPAGE_ALLOWED_HOSTS}
+      - HOMEPAGE_AUTH_ENABLED=${HOMEPAGE_AUTH_ENABLED:-false}
+      - HOMEPAGE_EXTERNAL_URL=${HOMEPAGE_EXTERNAL_URL:-}
+      - HOMEPAGE_AUTH_SECRET=${HOMEPAGE_AUTH_SECRET:-}
+      - HOMEPAGE_AUTH_PASSWORD=${HOMEPAGE_AUTH_PASSWORD:-}
+      - HOMEPAGE_VAR_SWAG_AUTH=${HOMEPAGE_VAR_SWAG_AUTH:-}
       - HOMEPAGE_VAR_CROWDSEC_USER=${HOMEPAGE_VAR_CROWDSEC_USER}
       - HOMEPAGE_VAR_CROWDSEC_PASS=${HOMEPAGE_VAR_CROWDSEC_PASS}
       - HOMEPAGE_VAR_DOCKHAND_KEY=${HOMEPAGE_VAR_DOCKHAND_KEY}
@@ -18,12 +30,15 @@ services:
       - HOMEPAGE_VAR_RADARR_KEY=${HOMEPAGE_VAR_RADARR_KEY}
       - HOMEPAGE_VAR_BAZARR_KEY=${HOMEPAGE_VAR_BAZARR_KEY}
       - HOMEPAGE_VAR_PROWLARR_KEY=${HOMEPAGE_VAR_PROWLARR_KEY}
-      - HOMEPAGE_VAR_DECYPHARR_USER=${HOMEPAGE_VAR_DECYPHARR_USER}
-      - HOMEPAGE_VAR_DECYPHARR_PASS=${HOMEPAGE_VAR_DECYPHARR_PASS}
       - HOMEPAGE_VAR_MEALIE_KEY=${HOMEPAGE_VAR_MEALIE_KEY}
     volumes:
       - ${CONFIG_PATH}/homepage:/app/config
       - /var/run/docker.sock:/var/run/docker.sock:ro
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
     networks:
       - proxy_net
 
