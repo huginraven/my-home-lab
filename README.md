@@ -12,6 +12,7 @@ stacks/
 ├── crowdsec/      # Intrusion prevention system & log monitor
 ├── dockhand/      # Web UI for Docker container & stack management (GitOps)
 ├── homepage/      # Application dashboard & server status
+├── wg-easy/       # WireGuard VPN server & Web Admin UI (v15)
 ├── vaultwarden/   # Self-hosted password vault (Bitwarden compatible)
 ├── stirling-pdf/  # PDF manipulation & document processing suite
 ├── synch/         # Self-hosted E2EE sync server for Obsidian vaults
@@ -74,7 +75,7 @@ Start the core security layer and Dockhand:
 Once Dockhand is up:
 1. Open the Dockhand web interface.
 2. Link your Git repository / stacks directory (`/opt/my-home-lab/stacks`).
-3. Deploy, configure `.env` variables, and manage all remaining stacks (`Homepage`, `Vaultwarden`, `Stirling PDF`, `Synch`, `Mealie`, `Actual Server`, `Remux`, `Minecraft`, `*arr` media suite) directly from the UI.
+3. Deploy, configure `.env` variables, and manage all remaining stacks (`Homepage`, `WG-Easy`, `Vaultwarden`, `Stirling PDF`, `Synch`, `Mealie`, `Actual Server`, `Remux`, `Minecraft`, `*arr` media suite) directly from the UI.
 
 ---
 
