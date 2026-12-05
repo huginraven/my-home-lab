@@ -82,6 +82,29 @@
         siteMonitor: http://localhost:3000/api/healthcheck
         showStats: true
 
+    - WG-Easy:
+        icon: wireguard.png
+        href: https://wg-easy.example.com
+        description: Serwer VPN WireGuard i panel zarządzania klientami
+        server: local-docker
+        container: wg-easy
+        siteMonitor: http://wg-easy:51821/api/auth/methods
+        widget:
+          type: wgeasy
+          url: http://wg-easy:51821
+          version: 2
+          username: {{HOMEPAGE_VAR_WGEASY_USER}}
+          password: {{HOMEPAGE_VAR_WGEASY_PASS}}
+          threshold: 2
+          fields: ["connected", "enabled", "total"]
+          highlight:
+            connected:
+              valueOnly: true
+              numeric:
+                - level: good
+                  when: gte
+                  value: 1
+
 - Media & Requesty:
     - Jellyfin:
         icon: jellyfin.png

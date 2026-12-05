@@ -26,7 +26,7 @@ quicklaunch:
 layout:
   Infrastruktura & Bezpieczeństwo:
     style: row
-    columns: 4
+    columns: 5
     icon: mdi-server-security
   Media & Requesty:
     style: row
