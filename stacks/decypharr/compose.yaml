@@ -17,7 +17,9 @@ services:
       - ${CONFIG_PATH}/decypharr:/app
       - ${DATA_PATH}/decypharr/mnt:/mnt:rshared
       - ${DATA_PATH}/radarr/movies:/movies
+      - ${DATA_PATH}/radarr/movies_gf:/movies_gf
       - ${DATA_PATH}/sonarr/tvseries:/tv
+      - ${DATA_PATH}/sonarr/tvseries_gf:/tv_gf
     # Dedicated RAM-disk for DFS / VFS streaming chunk cache (protects VPS SSD space & IOPS):
     tmpfs:
       - /cache:size=${DECYPHARR_CACHE_SIZE:-4g},mode=1777

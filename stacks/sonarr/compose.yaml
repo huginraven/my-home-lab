@@ -18,6 +18,7 @@ services:
     volumes:
       - ${CONFIG_PATH}/sonarr:/config
       - ${DATA_PATH}/sonarr/tvseries:/tv
+      - ${DATA_PATH}/sonarr/tvseries_gf:/tv_gf
       - ${CONFIG_PATH}/decypharr/downloads/sonarr:/app/downloads/sonarr
       - ${DATA_PATH}/decypharr/mnt:/mnt:rslave
     healthcheck:

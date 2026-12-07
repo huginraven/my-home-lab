@@ -18,6 +18,7 @@ services:
     volumes:
       - ${CONFIG_PATH}/radarr:/config
       - ${DATA_PATH}/radarr/movies:/movies
+      - ${DATA_PATH}/radarr/movies_gf:/movies_gf
       - ${CONFIG_PATH}/decypharr/downloads/radarr:/app/downloads/radarr
       - ${DATA_PATH}/decypharr/mnt:/mnt:rslave
     healthcheck:

@@ -19,7 +19,9 @@ services:
     volumes:
       - ${CONFIG_PATH}/jellyfin:/config
       - ${DATA_PATH}/radarr/movies:/movies
+      - ${DATA_PATH}/radarr/movies_gf:/movies_gf
       - ${DATA_PATH}/sonarr/tvseries:/tv
+      - ${DATA_PATH}/sonarr/tvseries_gf:/tv_gf
       - ${DATA_PATH}/decypharr/mnt:/mnt:rslave
     # Dedicated RAM-disk for FFmpeg transcoding/remuxing (zero SSD wear & protects small VPS disk):
     tmpfs:

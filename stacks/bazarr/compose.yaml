@@ -16,7 +16,9 @@ services:
     volumes:
       - ${CONFIG_PATH}/bazarr:/config
       - ${DATA_PATH}/radarr/movies:/movies
+      - ${DATA_PATH}/radarr/movies_gf:/movies_gf
       - ${DATA_PATH}/sonarr/tvseries:/tv
+      - ${DATA_PATH}/sonarr/tvseries_gf:/tv_gf
       - ${DATA_PATH}/decypharr/mnt:/mnt:rslave
     healthcheck:
       test: ["CMD-SHELL", "curl -fsSL http://127.0.0.1:6767/ >/dev/null || exit 1"]
