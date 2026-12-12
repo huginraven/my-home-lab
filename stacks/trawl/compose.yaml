@@ -1,0 +1,38 @@
+services:
+  trawl:
+    image: ghcr.io/germondai/trawl:${TRAWL_TAG:-latest}
+    container_name: trawl
+    init: true
+    restart: ${RESTART_POLICY:-unless-stopped}
+    stop_grace_period: 30s
+    shm_size: ${TRAWL_SHM_SIZE:-1g}
+    deploy:
+      resources:
+        limits:
+          cpus: "${TRAWL_CPU_LIMIT:-2.0}"
+          memory: ${TRAWL_MEM_LIMIT:-2G}
+    environment:
+      - TZ=${TZ:-UTC}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - SESSION_CACHE_DRIVER=memory
+      - BROWSER_POOL_SIZE=${BROWSER_POOL_SIZE:-1}
+      - MEMORY_SESSION_CACHE_MAX_ENTRIES=${MEMORY_SESSION_CACHE_MAX_ENTRIES:-500}
+      # Optional: protect /dashboard if you expose TRAWL through SWAG
+      # - METRICS_DASHBOARD_TOKEN=${METRICS_DASHBOARD_TOKEN}
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://127.0.0.1:8191/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - proxy_net
+
+networks:
+  proxy_net:
+    external: true

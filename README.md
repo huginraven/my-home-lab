@@ -24,6 +24,7 @@ stacks/
 ├── radarr/        # Movie collection manager
 ├── sonarr/        # TV series collection manager
 ├── prowlarr/      # Indexer integration for *arr apps
+├── trawl/         # Cloudflare/WAF challenge solver (FlareSolverr API drop-in for Prowlarr)
 ├── bazarr/        # Automated subtitle downloader
 ├── recyclarr/     # TRaSH Guides quality profiles sync (cron)
 ├── seerr/         # Media discovery & request management (Plex/Jellyfin/Emby)
@@ -75,7 +76,7 @@ Start the core security layer and Dockhand:
 Once Dockhand is up:
 1. Open the Dockhand web interface.
 2. Link your Git repository / stacks directory (`/opt/my-home-lab/stacks`).
-3. Deploy, configure `.env` variables, and manage all remaining stacks (`Homepage`, `WG-Easy`, `Vaultwarden`, `Stirling PDF`, `Synch`, `Mealie`, `Actual Server`, `Remux`, `Minecraft`, `*arr` media suite) directly from the UI.
+3. Deploy, configure `.env` variables, and manage all remaining stacks (`Homepage`, `WG-Easy`, `Vaultwarden`, `Stirling PDF`, `Synch`, `Mealie`, `Actual Server`, `Remux`, `Minecraft`, `*arr` media suite, `TRAWL`) directly from the UI.
 
 ---
 
