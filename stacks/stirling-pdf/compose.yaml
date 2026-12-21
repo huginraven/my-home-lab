@@ -2,8 +2,8 @@ services:
   stirling-pdf:
     image: ghcr.io/stirling-tools/stirling-pdf:${STIRLING_TAG:-latest}
     container_name: stirling-pdf
-    init: true
     restart: ${RESTART_POLICY}
+    stop_grace_period: 30s
     deploy:
       resources:
         limits:
@@ -14,7 +14,6 @@ services:
       - TZ=${TZ}
       - SECURITY_ENABLELOGIN=${SECURITY_ENABLELOGIN:-true}
       - SYSTEM_DEFAULTLOCALE=${SYSTEM_DEFAULTLOCALE:-pl-PL}
-      - JAVA_TOOL_OPTIONS=-Xmx768m -XX:+UseG1GC -XX:MaxGCPauseMillis=200
     volumes:
       - ${CONFIG_PATH}/stirling-pdf:/configs
       - ${DATA_PATH}/stirling-pdf/tessdata:/usr/share/tessdata
@@ -27,10 +26,14 @@ services:
       timeout: 10s
       retries: 3
       start_period: 60s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
     networks:
       - proxy_net
 
 networks:
   proxy_net:
     external: true
-
