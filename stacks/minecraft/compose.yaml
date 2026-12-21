@@ -38,7 +38,7 @@ services:
       # Leave unset so itzg/minecraft-server auto-generates a random RCON password via openssl rand -hex 12
       # - RCON_PASSWORD=${RCON_PASSWORD}
       - STOP_SERVER_ANNOUNCE_DELAY=${STOP_SERVER_ANNOUNCE_DELAY:-5}
-      - MODRINTH_PROJECTS=${MODRINTH_PROJECTS:-viaversion,viabackwards,chunky,authmereloaded,skinsrestorer,essentialsx?:beta}
+      - MODRINTH_PROJECTS=${MODRINTH_PROJECTS:-viaversion,viabackwards,chunky,authmereloaded,packetevents,skinsrestorer,essentialsx?:beta}
       - PLUGINS=${PLUGINS:-https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/spigot}
     volumes:
       - ${DATA_PATH}/minecraft:/data
