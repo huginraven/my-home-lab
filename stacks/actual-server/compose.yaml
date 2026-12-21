@@ -4,6 +4,11 @@ services:
     container_name: actual-server
     user: ${PUID:-1000}:${PGID:-1000}
     restart: ${RESTART_POLICY:-unless-stopped}
+    stop_grace_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: ${ACTUAL_SERVER_MEM_LIMIT:-512M}
     environment:
       - TZ=${TZ}
       # Optional settings:
@@ -18,6 +23,11 @@ services:
       timeout: 10s
       retries: 3
       start_period: 20s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
     networks:
       - proxy_net
 

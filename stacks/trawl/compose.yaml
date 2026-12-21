@@ -2,7 +2,6 @@ services:
   trawl:
     image: ghcr.io/germondai/trawl:${TRAWL_TAG:-latest}
     container_name: trawl
-    init: true
     restart: ${RESTART_POLICY:-unless-stopped}
     stop_grace_period: 30s
     shm_size: ${TRAWL_SHM_SIZE:-1g}
