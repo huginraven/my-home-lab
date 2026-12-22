@@ -7,11 +7,12 @@ services:
     deploy:
       resources:
         limits:
-          memory: ${DOCKHAND_MEM_LIMIT:-1G}
+          memory: ${DOCKHAND_MEM_LIMIT:-2G}
     environment:
       - PUID=${PUID}
       - PGID=${PGID}
       - TZ=${TZ:-Europe/Warsaw}
+      - NODE_OPTIONS=--max-old-space-size=1536
       - GIT_REPOS_DIR=/opt/stacks
     group_add:
       - "${DOCKER_GID}"
