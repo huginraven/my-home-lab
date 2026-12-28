@@ -18,6 +18,7 @@ stacks/
 ├── synch/         # Self-hosted E2EE sync server for Obsidian vaults
 ├── mealie/        # Self-hosted recipe manager and meal planner (SQLite)
 ├── actual-server/ # Privacy-first envelope budgeting and personal finance app
+├── freqtrade/     # Crypto trading bot & FreqUI (stable_plot)
 ├── remux/         # Jellyfin-compatible media server for Stremio/AIOStreams addons
 ├── decypharr/     # Debrid FUSE mount provider (/mnt:rshared)
 ├── jellyfin/      # Media streaming server
@@ -76,7 +77,7 @@ Start the core security layer and Dockhand:
 Once Dockhand is up:
 1. Open the Dockhand web interface.
 2. Link your Git repository / stacks directory (`/opt/my-home-lab/stacks`).
-3. Deploy, configure `.env` variables, and manage all remaining stacks (`Homepage`, `WG-Easy`, `Vaultwarden`, `Stirling PDF`, `Synch`, `Mealie`, `Actual Server`, `Remux`, `Minecraft`, `*arr` media suite, `TRAWL`) directly from the UI.
+3. Deploy, configure `.env` variables, and manage all remaining stacks (`Homepage`, `WG-Easy`, `Vaultwarden`, `Stirling PDF`, `Synch`, `Mealie`, `Actual Server`, `Freqtrade`, `Remux`, `Minecraft`, `*arr` media suite, `TRAWL`) directly from the UI.
 
 ---
 

@@ -1,0 +1,46 @@
+services:
+  freqtrade:
+    image: freqtradeorg/freqtrade:${FREQTRADE_TAG:-stable_plot}
+    container_name: freqtrade
+    # Freqtrade's built-in ftuser is 1000:1000; ensure ${DATA_PATH}/freqtrade is owned by PUID:PGID
+    user: ${PUID:-1000}:${PGID:-1000}
+    restart: ${RESTART_POLICY:-unless-stopped}
+    stop_grace_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: ${FREQTRADE_MEM_LIMIT:-2G}
+    environment:
+      - TZ=${TZ:-UTC}
+    volumes:
+      - ${DATA_PATH}/freqtrade:/freqtrade/user_data
+    # No host ports exposed; FreqUI / REST API (8080/tcp) is accessed solely via SWAG on proxy_net
+    # Default command starts trading bot (paper/dry-run until changed in config.json) with FreqUI enabled
+    command: >
+      trade
+      --logfile /freqtrade/user_data/logs/freqtrade.log
+      --db-url sqlite:////freqtrade/user_data/${FREQTRADE_DB_FILE:-tradesv3.sqlite}
+      --config /freqtrade/user_data/${FREQTRADE_CONFIG_FILE:-config.json}
+      --strategy ${FREQTRADE_STRATEGY:-SampleStrategy}
+    # Alternative: webserver-only mode for backtesting/UI without running the trading loop
+    # Note: `webserver` does not accept --db-url or --strategy
+    # command: >
+    #   webserver
+    #   --config /freqtrade/user_data/${FREQTRADE_CONFIG_FILE:-config.json}
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request, sys; r = urllib.request.urlopen('http://127.0.0.1:8080/api/v1/ping', timeout=5); sys.exit(0 if r.status == 200 else 1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - proxy_net
+
+networks:
+  proxy_net:
+    external: true

@@ -321,6 +321,15 @@
         siteMonitor: http://actual-server:5006
         showStats: true
 
+    - Freqtrade:
+        icon: mdi-chart-line
+        href: https://freqtrade.example.com
+        description: Bot do automatycznego handlu kryptowalutami i FreqUI
+        server: local-docker
+        container: freqtrade
+        siteMonitor: http://freqtrade:8080/api/v1/ping
+        showStats: true
+
     - Mealie:
         icon: mealie.png
         href: https://mealie.example.com
