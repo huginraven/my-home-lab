@@ -2,8 +2,8 @@ services:
   freqtrade:
     image: freqtradeorg/freqtrade:${FREQTRADE_TAG:-stable_plot}
     container_name: freqtrade
-    # Freqtrade's built-in ftuser is 1000:1000; ensure ${DATA_PATH}/freqtrade is owned by PUID:PGID
-    user: ${PUID:-1000}:${PGID:-1000}
+    # Freqtrade runs as built-in ftuser (1000:1000); overriding UID breaks access to /home/ftuser/.local/bin/freqtrade
+    # Ensure host ${DATA_PATH}/freqtrade is owned by 1000:1000
     restart: ${RESTART_POLICY:-unless-stopped}
     stop_grace_period: 30s
     deploy:
